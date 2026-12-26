@@ -22,3 +22,13 @@ Ganti port: `dotnet run --urls http://0.0.0.0:8080`
 - Match jalan di browser host. Kalau host pindah aplikasi, match berhenti.
 - Tidak ada login dan anti-cheat.
 - Harga dan damage ada di `wwwroot/data.js`.
+
+## Tanpa server (GitHub Pages)
+
+Folder `docs` berisi versi yang nyambung langsung antar HP lewat WebRTC (PeerJS), jadi cukup hosting statis.
+
+1. Settings, General, Danger Zone: ubah repo jadi Public (Pages gratis butuh repo publik).
+2. Settings, Pages: Source "Deploy from a branch", Branch `main`, folder `/docs`, Save.
+3. Buka `https://atek1906.github.io/force-buy/`.
+
+Orang pertama yang buka Main online jadi titik kumpul. Kalau dia nutup halaman, yang lain harus nyambung ulang. Beda jaringan kadang diblokir operator, satu WiFi paling aman.

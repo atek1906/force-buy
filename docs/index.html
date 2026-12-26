@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Force Buy</title>
+<meta name="claude:search" content="Force Buy is a browser 3D first-person shooter with bots, played 5v5 online with friends or alone, on a small market map with a bomb to plant or defuse. The player buys guns, armor and grenades each round using a Counter-Strike-style economy with loss bonus and kill rewards. Works with touch on phones and mouse and keyboard on computers. Warm late-afternoon market streets, terracotta and teal. Also: FPS, tactical shooter, defusal game, tembak-tembakan.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff4e2;--dim:#d3bfa6;--deep:#2a1512;--panel:#3a1d17;--card:#4e2a20;--line:#7a4532;--t:#ffb13d;--ct:#5fd0d6;--cash:#a6e85c;--bad:#ff5a4a;--vw:1vw;--vh:1vh}
+#stage{position:fixed;inset:0;overflow:hidden}
+#stage.rot{inset:auto;left:0;top:0;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--deep);color:var(--ink);font:500 16px/1.35 "Saira Semi Condensed","Arial Narrow",system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.num{font-variant-numeric:tabular-nums}
+.t{color:var(--t)}.ct{color:var(--ct)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="c" aria-label="Arena permainan"></canvas>
+
+<style>
+.fx{position:fixed;inset:0;pointer-events:none}
+#flash{background:#fff;opacity:0}#smokeFx{background:#b9b2a8;opacity:0}#hurt{box-shadow:inset 0 0 110px 20px #d3180f;opacity:0}
+#scope{background:radial-gradient(circle at 50% 50%,transparent 0,transparent min(calc(var(--vw)*38),calc(var(--vh)*38)),#0b0605 calc(min(calc(var(--vw)*38),calc(var(--vh)*38)) + 2px))}
+#scope::before,#scope::after{content:"";position:absolute;background:#0b0605}
+#scope::before{left:50%;top:0;bottom:0;width:1px}#scope::after{top:50%;left:0;right:0;height:1px}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 3px #000a}
+#cross{position:absolute;left:50%;top:50%}
+#cross i{position:absolute;background:#d8ff5e;box-shadow:0 0 0 1px #0009}
+#hit{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;opacity:0;background:linear-gradient(45deg,transparent 47%,#fff 47% 53%,transparent 53%),linear-gradient(-45deg,transparent 47%,#fff 47% 53%,transparent 53%);-webkit-mask:radial-gradient(circle,transparent 5px,#000 6px);mask:radial-gradient(circle,transparent 5px,#000 6px)}
+#hit.k{filter:drop-shadow(0 0 0 red) sepia(1) saturate(20) hue-rotate(-40deg)}
+#dmgdir{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0}
+#dmgdir::before{content:"";position:absolute;left:-34px;top:-110px;width:68px;height:14px;background:var(--bad);clip-path:polygon(0 100%,50% 0,100% 100%,50% 45%)}
+#top{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;align-items:stretch;gap:3px;pointer-events:auto;background:none;padding:0;text-shadow:none}
+#top>span{background:#2a1512e0;padding:4px 10px;display:grid;place-items:center;text-align:center;line-height:1.05}
+#top b{font-size:25px;font-weight:800}
+#clock{min-width:76px;font-size:23px;font-weight:700}#clock.bomb{background:var(--bad)!important;color:#fff}
+.pips{display:flex;gap:3px;margin-top:3px}.pips i{width:7px;height:7px;background:currentColor}.pips i.x{opacity:.22}
+#radar{position:absolute;left:10px;top:10px;width:112px;height:96px;background:#2a1512b8}
+#cashline{position:absolute;left:10px;top:112px}
+#cash{color:var(--cash);font-size:24px;font-weight:800;line-height:1}
+#gains{font-size:15px;font-weight:600;color:var(--cash);margin-top:2px}
+#gains div{animation:gn 3s forwards}@keyframes gn{0%{opacity:0;transform:translateX(-10px)}8%,75%{opacity:1;transform:none}100%{opacity:0}}
+#feed{position:absolute;right:10px;top:10px;display:grid;justify-items:end;gap:3px;font-size:14px;font-weight:600}
+#feed div{background:#2a1512d0;padding:2px 7px;display:flex;gap:6px;align-items:center}#feed div.me{outline:2px solid var(--bad);outline-offset:-2px}
+#feed canvas{height:14px;width:auto}
+#vit{position:absolute;left:12px;bottom:10px;display:flex;gap:14px;align-items:end;font-weight:800;font-size:32px;line-height:1}
+#vit small,#ammo small{display:block;font-size:13px;font-weight:600;color:var(--dim);margin-bottom:2px}
+#vit .low{color:var(--bad)}
+#ammo{position:absolute;right:12px;bottom:10px;text-align:right;font-weight:800;font-size:32px;line-height:1}
+#ammo span{font-size:18px;color:var(--dim)}
+#inv{font-size:14px;font-weight:600;color:var(--dim);margin-top:4px;line-height:1.1}
+#msg{position:absolute;left:50%;top:21%;transform:translateX(-50%);width:min(calc(var(--vw)*92),520px);text-align:center;font-size:19px;font-weight:700}
+#prog{position:absolute;left:50%;top:60%;width:220px;margin-left:-110px;text-align:center;font-weight:700}
+#prog i{display:block;height:9px;background:#2a1512c0;margin-top:4px}#prog i::before{content:"";display:block;height:100%;width:var(--p,0%);background:var(--cash)}
+#spec{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);text-align:center;pointer-events:auto;white-space:nowrap}
+.btn{min-height:46px;padding:8px 18px;background:var(--t);color:#2a1512;font-weight:800;font-size:17px;text-shadow:none}
+.btn.alt{background:var(--card);color:var(--ink)}
+#touch{position:fixed;inset:0}
+#stick{position:absolute;width:112px;height:112px;border:2px solid #fff4e255;border-radius:50%;left:24px;bottom:78px;pointer-events:none}
+#stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:#fff4e277}
+.tb{position:absolute;width:56px;height:56px;border-radius:50%;background:#2a1512a0;border:2px solid #fff4e266;display:grid;place-items:center;font-size:13px;font-weight:700;line-height:1;padding:0;touch-action:none}
+.tb:active,.tb.on{background:#ffb13db0}
+#bFire{width:80px;height:80px;right:24px;bottom:104px;background:#d3392cb8}#bFire svg{width:36px}
+#bJump{right:14px;bottom:196px}#bCrouch{right:74px;bottom:204px}#bAds{right:112px;bottom:148px}#bRel{right:114px;bottom:82px}
+#bSwap{right:176px;bottom:92px}#bNade{right:14px;bottom:256px}#bBuy{left:12px;bottom:206px;background:#3f6b1fc0}
+#bUse{left:50%;margin-left:-52px;bottom:226px;width:104px;border-radius:26px;background:var(--t);color:#2a1512;font-size:16px}
+#bMenu{position:absolute;right:10px;top:110px;width:44px;height:44px;pointer-events:auto;font-size:13px}
+body.touch #ammo{bottom:8px;font-size:24px}body.touch #vit{font-size:26px}
+body.narrow #top{top:6px;left:auto;right:8px;transform:none}body.narrow #top>span{padding:3px 7px}body.narrow #top b{font-size:21px}body.narrow #clock{min-width:62px;font-size:19px}body.narrow #feed{top:56px;font-size:13px;right:8px}body.narrow #bMenu{top:150px}body.narrow #msg{top:27%;font-size:17px}
+body.short #bNade{right:78px;bottom:264px}body.short #bBuy{left:148px;bottom:20px}body.short #stick{bottom:56px}body.short #bMenu{top:auto;bottom:320px;right:auto;left:130px;top:10px}body.short #bUse{bottom:60px}body.short #msg{top:18%}
+</style>
+<div class="fx" id="smokeFx"></div><div class="fx" id="scope" hidden></div><div class="fx" id="hurt"></div><div class="fx" id="flash"></div>
+<div id="touch" hidden>
+  <div id="stick"><i></i></div>
+</div>
+<div id="hud" hidden>
+  <canvas id="radar" width="224" height="192"></canvas>
+  <div id="cashline"><div id="cash" class="num">$800</div><div id="gains"></div></div>
+  <button id="top" aria-label="Buka papan skor"><span id="sL"><b class="num">0</b><div class="pips"></div></span><span id="clock" class="num">0:00</span><span id="sR"><b class="num">0</b><div class="pips"></div></span></button>
+  <div id="feed"></div>
+  <div id="cross"><i></i><i></i><i></i><i></i></div><div id="hit"></div><div id="dmgdir"></div>
+  <div id="msg" role="status"></div>
+  <div id="prog" hidden><span></span><i></i></div>
+  <div id="vit" class="num"><div><small>Darah</small><span id="hp">100</span></div><div><small id="arL">Armor</small><span id="ar">0</span></div></div>
+  <div id="ammo" class="num"><small id="gname"></small><b id="mag"></b> <span id="res"></span><div id="inv"></div></div>
+  <div id="spec" hidden><div id="specN" style="margin-bottom:6px;font-weight:700"></div><button class="btn alt" id="specNext">Ganti kamera</button> <button class="btn" id="fast">Percepat 4×</button></div>
+</div>
+<div id="btns" hidden>
+  <button class="tb" id="bFire" aria-label="Tembak"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="12" cy="12" r="7"/><path d="M12 1v7M12 16v7M1 12h7M16 12h7"/></svg></button>
+  <button class="tb" id="bJump">Lompat</button><button class="tb" id="bCrouch">Jongkok</button><button class="tb" id="bAds">Scope</button><button class="tb" id="bRel">Reload</button><button class="tb" id="bSwap">Ganti</button><button class="tb" id="bNade">Granat</button><button class="tb" id="bBuy">Beli</button><button class="tb" id="bUse" hidden>Pasang</button><button class="tb" id="bMenu">Menu</button>
+</div>
+
+<style>
+.ov{position:fixed;inset:0;overflow-y:auto;touch-action:pan-x pan-y;overscroll-behavior:contain}
+#shop{background:#2a1512fa}
+#shop>div{max-width:1100px;margin:auto;padding:0 16px 24px}
+#shop header{position:sticky;top:0;background:#2a1512;display:flex;align-items:center;gap:12px;padding:10px 0;z-index:2}
+#shop header strong{font-size:34px;line-height:1;color:var(--cash)}
+#shop header span{flex:1;font-size:14px;color:var(--dim);line-height:1.2}
+#fore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-bottom:12px}
+#fore div{background:var(--panel);padding:8px 10px;font-size:14px;color:var(--dim);line-height:1.2}
+#fore b{display:block;font-size:21px;color:var(--ink)}
+.lad{display:flex;gap:3px;margin-top:5px}.lad i{height:7px;flex:1;background:var(--line)}.lad i.on{background:var(--t)}
+#shop h3{font-size:18px;margin:14px 0 6px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:6px}
+.it{background:var(--card);text-align:left;padding:8px 10px;display:grid;gap:2px;min-height:44px;position:relative}
+.it:hover{background:#65372a}.it canvas{width:100%;height:44px;object-fit:contain}
+.it b{font-size:17px;line-height:1.1}.it .p{color:var(--cash);font-weight:800;font-size:17px}.it small{font-size:13px;color:var(--dim);line-height:1.2}
+.it .r{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.it.no{opacity:.42}.it.own{background:#4c6224}.it.own small{color:#e6f5c8}
+#mates{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:3px}
+#mates div{background:var(--panel);padding:6px 10px;font-size:14px;line-height:1.25}#mates b{color:var(--cash)}
+body.narrow .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+</style>
+<section class="ov" id="shop" hidden aria-label="Toko senjata"><div>
+  <header><strong class="num" id="shCash"></strong><span id="shInfo"></span><button class="btn alt" id="shX">Tutup</button><button class="btn" id="shGo">Siap</button></header>
+  <div id="fore"></div><div id="shItems"></div>
+  <h3 id="mateH">Duit tim</h3><div id="mates" class="num"></div>
+</div></section>
+
+<style>
+#end{display:grid;place-items:start center;pointer-events:none;padding-top:calc(var(--vh)*12)}
+#end>div{width:min(calc(var(--vw)*94),470px);background:#2a1512f2}
+#end h2{margin:0;padding:12px 16px;font-size:32px;line-height:1.05;font-weight:800;color:#2a1512}
+#end p{margin:0;padding:10px 16px 4px;color:var(--dim)}
+#end ul{list-style:none;margin:0;padding:4px 16px 14px}#end li{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px solid var(--line)}
+#end li b{color:var(--cash)}#end li:last-child{border:0;font-weight:800;font-size:20px}
+#board{background:#2a1512ee;padding:20px 16px}#board>div{max-width:760px;margin:auto}
+#board table{width:100%;border-collapse:collapse;margin:6px 0 16px}#board th{font-size:14px;color:var(--dim);text-align:right;font-weight:600}#board th:first-child,#board td:first-child{text-align:left}
+#board td{padding:6px 4px;border-top:1px solid var(--line);text-align:right}#board tr.me{background:var(--card)}#board tr.dead td{opacity:.5}
+#board h2{margin:0;font-size:30px}#hist{display:flex;flex-wrap:wrap;gap:3px;margin:10px 0 14px}#hist i{width:22px;height:22px;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;color:#2a1512}
+</style>
+<section class="ov" id="end" hidden><div><h2 id="enH"></h2><p id="enP"></p><ul id="enL" class="num"></ul></div></section>
+<section class="ov" id="board" hidden><div id="boardIn"></div></section>
+
+<style>
+#menu{background:linear-gradient(#2a151200 0,#2a151260 38%,#2a1512f2 72%);display:flex;flex-direction:column}
+#menu>div{width:100%;max-width:1100px;margin:auto auto 0;padding:calc(var(--vh)*24) 20px 24px}
+#menu h1{font-size:clamp(58px,calc(var(--vw)*14),128px);line-height:.86;margin:0 0 10px;font-weight:800;letter-spacing:-.02em;text-shadow:0 3px 0 #a5341f}
+#menu p{margin:0 0 16px;max-width:52ch;font-size:17px;text-shadow:0 1px 4px #2a1512}
+#opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:16px}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;font-size:14px;color:var(--dim);margin-bottom:4px}
+.seg{display:flex;gap:2px}.seg button{flex:1;min-height:44px;background:var(--card);font-weight:600;padding:4px 6px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+#sensV{flex:1;display:grid;place-items:center;background:var(--panel);font-weight:700}
+#on{background:var(--panel);padding:14px 16px;margin-bottom:14px}#on h2{margin:0 0 4px;font-size:22px}#on p{margin:0 0 10px;font-size:15px;color:var(--dim);text-shadow:none}
+#on input{width:100%;max-width:260px;height:46px;padding:0 12px;border:2px solid var(--line);background:var(--deep);color:var(--ink);font:600 17px "Saira Semi Condensed",sans-serif;user-select:text;-webkit-user-select:text}
+#on label{display:block;font-size:14px;color:var(--dim)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+#rooms div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+#teams{display:grid;grid-template-columns:1fr 1fr;gap:6px}#teams>div{background:var(--card);padding:8px 12px;min-height:92px}#teams b{display:block}#teams span{display:block}
+#go .btn{font-size:21px;min-height:56px;padding:8px 30px;margin:0 6px 8px 0}
+#keys{font-size:14px!important;color:var(--dim);margin:8px 0 0!important}
+#load{font-weight:700}
+body.short #menu{background:linear-gradient(#2a151230,#2a1512e8 60%)}body.short #menu>div{padding:14px 20px}body.short #menu h1{font-size:52px;margin-bottom:4px}body.short #menu p{margin-bottom:10px}
+</style>
+<section class="ov" id="menu"><div>
+  <h1>Force Buy</h1>
+  <p>FPS 5 lawan 5 di gang Pasar Lama. Pasang atau jinakkan bom, dan atur duit tiap ronde: full buy, force, atau eco.</p>
+  <div id="opts">
+    <fieldset><legend>Main sebagai</legend><div class="seg" data-k="side"><button data-v="T">Penyerang (T)</button><button data-v="CT">Penjaga (CT)</button></div></fieldset>
+    <fieldset><legend>Panjang match</legend><div class="seg" data-k="mr"><button data-v="3">Ke 4</button><button data-v="6">Ke 7</button><button data-v="12">Ke 13</button></div></fieldset>
+    <fieldset><legend>Bot musuh</legend><div class="seg" data-k="diff"><button data-v="0">Santai</button><button data-v="1">Normal</button><button data-v="2">Jago</button></div></fieldset>
+    <fieldset id="autoF"><legend>Tembak otomatis pas musuh di bidikan</legend><div class="seg" data-k="auto"><button data-v="1">Nyala</button><button data-v="0">Mati</button></div></fieldset>
+    <fieldset><legend>Sensitivitas</legend><div class="seg" id="sens"><button data-d="-0.1" aria-label="Kurangi sensitivitas">−</button><output id="sensV" class="num"></output><button data-d="0.1" aria-label="Tambah sensitivitas">+</button></div></fieldset>
+  </div>
+  <section id="on" hidden aria-label="Main online">
+    <h2>Main online</h2><p id="onMsg" role="status"></p>
+    <div id="lob"><label for="nick">Nama kamu<br><input id="nick" maxlength="12" autocomplete="off"></label><div id="rooms" class="row" style="display:block"></div><div class="row"><button class="btn" id="mkRoom">Buat room</button></div></div>
+    <div id="rm" hidden><div id="teams"></div><div class="row"><button class="btn" id="rStart">Mulai</button><button class="btn alt" id="rSide">Pindah tim</button><button class="btn alt" id="rBot"></button><button class="btn alt" id="rOut">Keluar room</button></div></div>
+  </section>
+  <div id="go"><span id="load">Memuat pasar…</span><button class="btn" id="play" hidden>Main</button><button class="btn alt" id="resume" hidden>Lanjut</button><button class="btn alt" id="online">Main online</button><button class="btn alt" id="full" hidden>Layar penuh</button></div>
+  <p id="keys"></p>
+</div></section>
+</div>
+<script src="three.min.js"></script>
+<script src="peerjs.min.js"></script>
+<script src="net.js"></script>
+<script src="data.js"></script>
+<script src="world.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

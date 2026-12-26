@@ -1,0 +1,25 @@
+// Senjata, harga dan aturan ekonomi. Ubah angka di sini buat balancing.
+// p: bagian gun [x, y, lebar, tinggi, warna, tebal, rotasi]; x maju ke laras, y ke atas (cm)
+const DK='#24262b',MT='#4a4e57',WD='#9a5427',WL='#c07a3c',TN='#b59b6a',GR='#4f5d3a',TL='#2c6f78';
+const GUNS={
+ rencong:{n:'Rencong',cat:'pisau',price:0,dmg:45,ap:.85,rpm:110,mag:0,res:0,rew:1500,spd:6.1,melee:1,p:[[-6,0,13,3,WD,3],[7,-.5,2,5,TN,3],[9,0,17,3,'#c9d0d8',.8,.05]]},
+ kutilang:{n:'Kutilang',like:'pistol bawaan CT, akurat',cat:'pistol',side:'CT',price:200,dmg:35,ap:.505,rpm:350,mag:12,res:24,rt:2.2,rew:300,spd:5.8,rng:.91,sp:.35,mv:1.6,kick:.9,p:[[-2,-9,5,11,DK,3,-.2],[-3,1,21,5,MT,3],[18,2,14,3.4,DK,3]]},
+ merpati:{n:'Merpati',like:'pistol bawaan T, magasin gede',cat:'pistol',side:'T',price:200,dmg:30,ap:.47,rpm:400,mag:20,res:120,rt:2.2,rew:300,spd:5.8,rng:.85,sp:.5,mv:1,kick:.7,p:[[-2,-9,5,11,DK,3,-.2],[-3,1,21,5,DK,3],[-2,-1,16,2,'#3a3d44',3]]},
+ kolibri:{n:'Kolibri',like:'tembus armor jarak dekat',cat:'pistol',price:500,dmg:32,ap:.91,rpm:420,mag:18,res:90,rt:2.4,rew:300,spd:5.8,rng:.8,sp:.6,mv:1,kick:1,p:[[-2,-9,5,11,GR,3,-.2],[-3,1,20,5,MT,3],[-2,-1,15,2,GR,3],[17,2,4,3,DK,2]]},
+ elang:{n:'Elang',like:'satu headshot cukup',cat:'pistol',price:700,dmg:53,ap:.932,rpm:225,mag:7,res:35,rt:2.2,rew:300,spd:5.6,rng:.81,sp:.4,mv:3.4,kick:3.4,p:[[-3,-10,6,12,DK,3.4,-.2],[-4,1,27,6,'#b9bec7',3.4],[-2,-1,18,2.4,'#8a909a',3.4]]},
+ tawon:{n:'Tawon',like:'SMG murah, lari sambil nembak',cat:'smg',side:'T',price:1050,dmg:29,ap:.575,rpm:800,mag:30,res:100,rt:2.6,rew:600,spd:5.8,rng:.8,sp:.9,mv:.7,kick:.75,auto:1,p:[[-4,0,27,8,DK,5],[4,-15,5,16,MT,3],[23,2,7,3,MT,3],[-18,3,14,2,MT,2]]},
+ lebah:{n:'Lebah',like:'SMG cepat dan stabil',cat:'smg',side:'CT',price:1250,dmg:26,ap:.6,rpm:857,mag:30,res:120,rt:2.1,rew:600,spd:5.8,rng:.84,sp:.7,mv:.6,kick:.65,auto:1,p:[[-4,0,30,7,DK,5],[8,-14,5,15,DK,3,.12],[26,2,16,4.4,MT,4],[-20,1,16,4,DK,3],[-2,-8,5,9,DK,3,-.2]]},
+ kumbang:{n:'Kumbang',like:'SMG berat, reward gede',cat:'smg',price:1200,dmg:35,ap:.65,rpm:666,mag:25,res:100,rt:3.5,rew:600,spd:5.7,rng:.75,sp:.75,mv:.9,kick:.9,auto:1,p:[[-6,0,38,8,'#3c4049',5],[12,-14,6,15,DK,3],[32,3,8,3,DK,3],[-26,0,20,5,DK,3],[0,-9,5,10,DK,3,-.2]]},
+ badak:{n:'Badak',like:'shotgun, ganas di lorong',cat:'smg',price:1050,dmg:26,pel:9,ap:.5,rpm:68,mag:8,res:32,rt:3.4,rew:900,spd:5.4,rng:.45,sp:2.6,mv:.8,kick:4,p:[[-6,0,24,6,DK,4],[18,2.6,46,3,MT,3],[18,-1,34,3,DK,3],[26,-2,18,5,WD,4.4],[-32,-6,28,7,WD,4,.18]]},
+ musang:{n:'Musang',like:'rifle hemat T',cat:'rifle',side:'T',price:1800,dmg:30,ap:.775,rpm:666,mag:35,res:90,rt:3,rew:300,spd:5.3,rng:.98,sp:.4,mv:3.2,kick:1.1,auto:1,p:[[-6,0,34,7,DK,4],[28,3,34,2.6,MT,2.6],[26,0,18,5,WL,4.4],[12,-15,7,17,DK,3,.25],[-32,2,28,3,MT,3],[-33,-3,4,8,MT,3],[-1,-9,5,10,DK,3,-.25]]},
+ rusa:{n:'Rusa',like:'rifle hemat CT',cat:'rifle',side:'CT',price:1950,dmg:30,ap:.7,rpm:666,mag:25,res:90,rt:3.3,rew:300,spd:5.3,rng:.96,sp:.38,mv:3,kick:1.05,auto:1,p:[[-26,-2,52,8,GR,4.4],[26,1,24,3,DK,3],[-2,8,30,2,DK,2.6],[-12,-15,6,14,DK,3,.1],[4,-10,5,10,GR,3,-.2]]},
+ harimau:{n:'Harimau',like:'headshot tembus helm',cat:'rifle',side:'T',price:2700,dmg:36,ap:.775,rpm:600,mag:30,res:90,rt:2.5,rew:300,spd:5.2,rng:.98,sp:.32,mv:3.6,kick:1.55,auto:1,p:[[-6,0,36,7,DK,4],[30,3,36,2.6,MT,2.6],[30,0,20,6.4,WD,4.6],[12,-15,7,18,'#33302c',3,.34],[-36,-3,32,7,WD,4,.1],[-1,-9,5,10,WD,3,-.25],[62,4,2,5,DK,2]]},
+ garuda:{n:'Garuda',like:'rifle CT, recoil jinak',cat:'rifle',side:'CT',price:2900,dmg:33,ap:.7,rpm:666,mag:30,res:90,rt:3.1,rew:300,spd:5.3,rng:.97,sp:.28,mv:3.3,kick:1.2,auto:1,p:[[-6,0,34,8,DK,4],[28,1,24,6,TL,4.6],[52,3,16,2.6,MT,2.6],[-4,9,30,3,MT,2.4],[10,-14,6,15,MT,3,.15],[-32,-1,26,6,TL,3.6],[-1,-9,5,10,DK,3,-.25]]},
+ rajawali:{n:'Rajawali',like:'sniper ringan',cat:'sniper',price:1700,dmg:88,ap:.85,rpm:48,mag:10,res:90,rt:3.7,rew:300,spd:5.7,rng:.98,sp:2.2,mv:2,kick:3,scope:1,p:[[-8,0,36,6,DK,4],[28,2.6,48,2.6,MT,2.6],[-2,8,24,5,DK,4],[-36,-4,30,8,TN,4,.1],[24,0,16,4,TN,4],[8,-9,6,10,DK,3]]},
+ komodo:{n:'Komodo',like:'sekali kena badan, mati',cat:'sniper',price:4750,dmg:115,ap:.975,rpm:41,mag:5,res:30,rt:3.7,rew:100,spd:4.8,rng:.99,sp:3.4,mv:4,kick:5,scope:1,p:[[-10,0,44,8,GR,5],[34,3,52,3.4,DK,3.4],[84,2,7,5,DK,4.4],[-4,10,28,6.4,DK,5],[-44,-6,36,12,GR,5,.06],[8,-9,8,10,DK,3.4],[26,-1,20,6,GR,5]]}
+};
+const NADES={he:{n:'Granat HE',price:300,max:1,like:'98 damage di pusat, tembus badan yang ngumpul'},flash:{n:'Flashbang',price:200,max:2,like:'butain yang ngeliat'},smoke:{n:'Smoke',price:300,max:1,like:'nutup pandangan 18 detik'}};
+const ECO={start:800,cap:16000,win:3250,winObj:3500,loss:[1400,1900,2400,2900,3400],plant:300,defuse:300,plantLost:600,ctKill:50,nadeRew:300,vest:650,helm:350,kit:400,ot:10000,
+ freeze:30,buy:20,round:115,bomb:40,plantT:3.2,defuse10:10,defuse5:5};
+const SHOP=[['Pistol',['kutilang','merpati','kolibri','elang']],['SMG dan shotgun',['tawon','lebah','kumbang','badak']],['Rifle',['musang','rusa','harimau','garuda']],['Sniper',['rajawali','komodo']]];
+const NAMES=['Bagas','Dimas','Ucup','Rizky','Joko','Fajar','Bayu','Galih','Tegar'];
